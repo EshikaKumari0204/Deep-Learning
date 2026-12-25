@@ -1,0 +1,32 @@
+deep learning builds layers of tiny switches (artificial neurons) inside a computer . each layer learns something .
+Deep learning - learning from mistakes until it gets really good 
+ML V/S DL
+ML means learning thorugh features, rules and hints 
+DL means learning without rules only feeding lots of data . model learns features and rules by  itself 
+WHY DL IS BECOMING POPULAR??
+1.Data explosion -immense amount of data available
+2.powerful hardware (gpu and tpus) - deep learning model training require  heavy calculations and fast h/w
+3.automatic feature learning , better for unstructured data
+4.better performance in- image and speech recognition  , nlp
+5.works across diff kind of data
+
+PERCEPTRON
+->simplest type of artificial neuron , mimics how a bilogical neuron take inputs , processes and give output
+for 3 i/p and 1 o/p
+->x1w1+x2w2+x3w3+bias =z
+x1,x2,x3,are the inputs w1,w2,w3 are the weights and bias is added with them
+then apply sigmoid function to z then the output will be y
+o/p is 1 or 0
+limitations- step activation func used , single neuron reporsent linear decision boundary
+
+ANN(Artificial Neural Network)-hidden layers also present 
+forward propagation:
+->all hidden and o/p nodes has biases 
+->single neuron result- 1.sum of (weight*input)+bias - 2.then apply sigmoid activation function 3. final result if >0.5 o/p is 1 else 0
+
+backward propagation:
+1.find loss
+logloss-y*logy'+(1-y)log(1-y')  where y' is predicted and y is actual
+2.find weight new
+w'=w-n*d(loss)/dw
+where d(loss)/dw is d(loss)/d(o1)*d(o1)/dw (accumulate the lossed by neurons on which current weight is depending )
