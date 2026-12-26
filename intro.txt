@@ -1,3 +1,4 @@
+**Intro to DL**
 deep learning builds layers of tiny switches (artificial neurons) inside a computer . each layer learns something .
 Deep learning - learning from mistakes until it gets really good 
 ML V/S DL
@@ -10,7 +11,7 @@ WHY DL IS BECOMING POPULAR??
 4.better performance in- image and speech recognition  , nlp
 5.works across diff kind of data
 
-PERCEPTRON
+**PERCEPTRON**
 ->simplest type of artificial neuron , mimics how a bilogical neuron take inputs , processes and give output
 for 3 i/p and 1 o/p
 ->x1w1+x2w2+x3w3+bias =z
@@ -19,7 +20,8 @@ then apply sigmoid function to z then the output will be y
 o/p is 1 or 0
 limitations- step activation func used , single neuron reporsent linear decision boundary
 
-ANN(Artificial Neural Network)-hidden layers also present 
+**ANN(Artificial Neural Network)-hidden layers also present **
+
 forward propagation:
 ->all hidden and o/p nodes has biases 
 ->single neuron result- 1.sum of (weight*input)+bias - 2.then apply sigmoid activation function 3. final result if >0.5 o/p is 1 else 0
@@ -30,3 +32,36 @@ logloss-y*logy'+(1-y)log(1-y')  where y' is predicted and y is actual
 2.find weight new
 w'=w-n*d(loss)/dw
 where d(loss)/dw is d(loss)/d(o1)*d(o1)/dw (accumulate the lossed by neurons on which current weight is depending )
+
+after that find the optimiser (gradient descent) and get the global minima point for getting the least loss
+1epoch=1forward+1backward
+
+**ACTIVATION FUNCTIONS **
+1.SIGMOID FUNCTION- 1/(1+exp(-z)) . used for classification problems . res between 0-1 . 
+->vanishing gradient problem -gradients become so small that earlier layer of deep neural network stop learning
+@ gradients are multiplied while updating the weights so it shrinks and becomes close to zero . happens during backpropagation
+->value between 0-1 ->used in o/p layer for binary classification
+2.LINEAR A.F 
+f(x)=x . gives the output as it is . used in regression problem where we dont want shrinking b/w 0-1 or -1-1 like house price prediction we want values like 50000-80000
+->makes the n/w linear model . cant learn non linear pattern . 
+->for hidden layer use non linear AF for output layer use linear AF 
+3.Tanh
+->values between (-1,1)
+->used in hidden layer ,useful when +ve and -ve values present as they centered on 0 and not 0.5 like sigmoid 
+->stronger gradients but still suffer vanishing gradient problem
+4.RELU - rectified linear unit
+f=max(0,x)
+very simple and easy to find .  avoid vanishing gradient issue but has dying relu problem as it make gradient 0
+neuron stop learning permanently . neurons are dead
+5.leaking RELU
+x>0 then x 
+x<=0 then 0.01x
+6.PReLU-parametric rectified linear unit
+->here in leaky relu slope is fixed i.e 0.01 for -ve values 
+->here we let model learn the best leak slope during training
+
+** useage of activation function AF
+input layer- no AF
+middle layer -ReLU PReLU leay ReLU
+output layer-sigmoid,softmax
+
