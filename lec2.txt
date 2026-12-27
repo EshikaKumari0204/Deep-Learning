@@ -1,0 +1,53 @@
+loss-tells how wrong predictions are on training data . Lower is better (training loss)
+accuracy-fractions of correct predictions during training
+validation_loss=loss on unseen data , tells whether it is generalizing well or memorizing facts
+validation_accuracy=fractions of correct predictions on validation data 
+if accuracy is high but validation_accuracy is loss means -overfitting
+
+## LOSS FUNCTIONS ##
+**Regression **
+1.MSE 1/N * summation[(Y'-Y)^2] Mean squared error
+->penalizes big error values
+->create issue with outlier
+2.MAE Mean absolute error
+1/N * summation[(Y'-Y)]
+->robust with outliers
+->bad with big erro
+*Huber loss*
+small error-mse
+big error-mae
+3.MSLE Mean squared logarithmic error
+**classification**
+1.binary cross entropy loss
+for 0/1 classfication - one o/p layer  (sigmoid)
+categorical cross entropy 
+loss=summation(-ylogy')
+for cat/dog/horse classification - one hot encoding -  3 o/p layer one o/p mapping to one category (softmax)
+[1,0,0] cat [0,1,0] dog [0,0,1] horse
+sparse cross entropy
+->3 or more classes , integer labels
+Loss=-log(p of class 1)
+
+
+##OPTIMIZERS##
+1.Batch Gradient descent - sends all data at once  batch size =full dataset
+->if 100 epochs means weights updates 100 time 
+->smooth and stable updates. converge steadily as gradient descent is find by entire data 
+->slow with huge data . lot of ram/vram
+2.Stochastic Gradient descent - sends one data at once  batch size =1
+->in one epoch all rows are sent one by one and weights are updated each time. no of updates increases 
+->fast learning and great with huge data
+->updates are noisy 
+3.Mini batch Gradient descent - sends small batches of  data (32,64,128)
+each batch forward+backwardpass +weight update
+4.Adagrad - adaptive gradient descent 
+->here learning rate is first fast and then decrease slowly
+->w'=w-n'(dl/dw)
+n'=n/(αT+epsilon)
+αt=summation(dl/dw)^2 from i=1 to t 
+
+here t  is the weights in and after current node level
+so it decreases as we move forward
+
+Adam OPTIMIZERS 
+->adagrad+momentum

@@ -33,3 +33,4 @@ print("Test accuracy:",accuracy)
 #batch_size->update weights after every 4 rows
 #epoch ->100 forward+backward propagation
 #verbose-print while training
+#weight updtes=(rows/batch size)*epoch
