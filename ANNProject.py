@@ -43,3 +43,31 @@ per.fit(X_train_scaled, y_train)
 
 y_pred_percep = per.predict(X_test_scaled)
 print(accuracy_score(y_test, y_pred_percep))
+
+# One-hot encoding
+y_train_cat = to_categorical(y_train, num_classes=3)
+y_test_cat = to_categorical(y_test, num_classes=3)
+
+# Model
+model = Sequential([
+    Dense(16, input_dim=4, activation='relu'),
+    Dense(8, activation='relu'),
+    Dense(3, activation='softmax')
+])
+
+model.compile(optimizer='adam', loss='categorical_crossentropy',
+              metrics=['accuracy'])
+
+history = model.fit(X_train_scaled, y_train_cat,
+                    epochs=100, batch_size=8,
+                    validation_split=0.2, verbose=1)
+
+loss, acc = model.evaluate(X_test_scaled, y_test_cat, verbose=1)
+print(acc)
+
+
+plt.figure(figsize=(10, 4))
+plt.plot(history.history['accuracy'], label="train Acc")
+plt.plot(history.history['val_accuracy'], label="val Acc")
+plt.legend()   
+plt.show()     

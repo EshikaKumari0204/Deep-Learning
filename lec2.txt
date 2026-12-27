@@ -51,3 +51,6 @@ so it decreases as we move forward
 
 Adam OPTIMIZERS 
 ->adagrad+momentum
+
+Black box model - where we dont know the internal working like random forest and ANN
+White box model- where we know the internal working like decision tree, linear regression
