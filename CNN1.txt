@@ -1,0 +1,81 @@
+#INTRODUCTION:
+CNN-Convolutional Neural Networks
+->used for images
+->ANN cant be used bcoz:
+1.high computational power 32x32 pixel 1024inputs hidden layer has 100 nodes weights =1024x100 (hugeeee)
+2.spatial arrangement is missing as it is converted to 1d in ann
+3.overfitting
+->CNN-dont try to understand whole image at once looks at patches of an image to build the entire  picture
+
+#Architecture of CNN:
+1.Convolution Layer (the detective Magnifying glass)
+->this layer slides a small filter (3x3 window) across the pictures . The filter highlight edges , colors, textures
+One filter tries to learn straight lines , another round shapes 
+2.PoolingLayer (The shortcut)
+->just keeps the most important information 
+3.More convolution+pooling layer(build understanding)
+->as the n/w goes deeper first layer finds the edges (lines,curves)
+middle layer finds the shapes and deeper layer find objects
+4.Fully connected layer (decision maker)
+->at the end cnn flattens everything and connect like normal ann . it says 70% chance its a cat , 20% chance its a dog , 10% chance its a rabbit
+
+#Images Types :
+Grayscale image -   0-255
+Black and white -white (255) and black(0)
+rgb images -red,green and blue layer each ahving value 0-255
+ex- 6x6 image
+0 0 0 255 255 255 
+0 0 0 255 255 255 
+0 0 0 255 255 255 
+0 0 0 255 255 255 
+0 0 0 255 255 255 
+0 0 0 255 255 255 
+
+#Filters:
+Horizontal     Vertical
+-1 -1 -1       -1 0 1
+0   0  0       -1 0 1
+1   1  1       -1 0 1
+
+#Edge finding 
+->use vertical filter 
+->put 3x3 filter over all 3x3 matrix of the 6x6 image
+->add all products u get from each cell 
+3x3 and 6x6 give 4x4 
+0 255 255 0
+0 255 255 0
+0 255 255 0
+0 255 255 0
+rgb image 6x6x3 with 3x3x3 give 4x4
+
+#PADDING
+nxn mxm = (n-m+1) (n-m+1)
+->to have original image size we use padding 
+->middle elements are used more than corner elements  without padding  in edge finding
+#Strides 
+->reduces quality of images 
+->(1,1) - (2,2) you will more 2 row ahead while moving right or 2 col below while moving down
+
+#POOLING
+->multiple features from convolution layer will cause huge space  . each filter - one feature in convolution layer
+->space independent features we need - position doent matter
+->downsize the figure reduce dimensions 
+->extract dominant features 
+1.max pooling
+->max value of the region
+7 3 5 2  ---> stride (2,2)  ---->   8 6 
+8 7 1 6                             9 9
+4 9 3 9
+0 8 4 5 
+2.min pooling -min value of the region
+3.avg pooling -avg value of the region
+
+step1 :28x28x1 input 32 
+step2:filter 3x3 ->26x26x32   (n-m+1 = 28-3+1-26)
+step2:pooling 2x2 13x13x3
+step3:2nd convolution model 64 filters - appliedon combination of 32 filters 
+11x11x64
+step 4:pooling 
+5x5x64
+step5:flatting convert to 1d vector
+5x5x64=1600

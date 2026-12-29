@@ -5,7 +5,7 @@ validation_accuracy=fractions of correct predictions on validation data
 if accuracy is high but validation_accuracy is loss means -overfitting
 
 ## LOSS FUNCTIONS ##
-**Regression **
+**For Regression tasks **
 1.MSE 1/N * summation[(Y'-Y)^2] Mean squared error
 ->penalizes big error values
 ->create issue with outlier
@@ -13,23 +13,28 @@ if accuracy is high but validation_accuracy is loss means -overfitting
 1/N * summation[(Y'-Y)]
 ->robust with outliers
 ->bad with big erro
-*Huber loss*
+*Huber loss* combines the benefits of MSE and MAE.
 small error-mse
 big error-mae
 3.MSLE Mean squared logarithmic error
-**classification**
+1/n(summation(log(1+y)-log(1+y'))^2)
+Useful when relative differences matter more than absolute differences
+
+**For Classification tasks:**
 1.binary cross entropy loss
 for 0/1 classfication - one o/p layer  (sigmoid)
-categorical cross entropy 
+loss=summation(-ylogy')+(1-y)log(1-y')
+2.categorical cross entropy (one hot labels)
 loss=summation(-ylogy')
 for cat/dog/horse classification - one hot encoding -  3 o/p layer one o/p mapping to one category (softmax)
 [1,0,0] cat [0,1,0] dog [0,0,1] horse
-sparse cross entropy
+3.sparse cross entropy(integer labels)
 ->3 or more classes , integer labels
 Loss=-log(p of class 1)
 
 
 ##OPTIMIZERS##
+An optimizer determines how the model updates its weights and biases to reduce the loss.
 1.Batch Gradient descent - sends all data at once  batch size =full dataset
 ->if 100 epochs means weights updates 100 time 
 ->smooth and stable updates. converge steadily as gradient descent is find by entire data 
@@ -39,7 +44,10 @@ Loss=-log(p of class 1)
 ->fast learning and great with huge data
 ->updates are noisy 
 3.Mini batch Gradient descent - sends small batches of  data (32,64,128)
-each batch forward+backwardpass +weight update
+- Divides the dataset into smaller batches.
+- Updates weights after processing each batch.
+- Balances computational efficiency and gradient stability
+ each batch forward+backwardpass +weight update
 4.Adagrad - adaptive gradient descent 
 ->here learning rate is first fast and then decrease slowly
 ->w'=w-n'(dl/dw)
@@ -50,7 +58,20 @@ here t  is the weights in and after current node level
 so it decreases as we move forward
 
 Adam OPTIMIZERS 
+It combines ideas from momentum and adaptive learning rates.
 ->adagrad+momentum
+
+Learning rate determines how big a step the optimizer takes while updating weights.
+- Too high: Model may overshoot the minimum and fail to converge.
+- Too low: Training may become extremely slow.
+- Appropriate learning rate: Helps the model converge efficiently.
+
+Common ways to reduce overfitting:
+1. Dropout.
+2. Regularisation (L1/L2).
+3. Early stopping.
+4. Data augmentation.
+5. More representative training data.
 
 Black box model - where we dont know the internal working like random forest and ANN
 White box model- where we know the internal working like decision tree, linear regression

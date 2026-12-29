@@ -1,9 +1,10 @@
 **Intro to DL**
+subset of ml uses artificial neural n/w to learn patterns from data
 deep learning builds layers of tiny switches (artificial neurons) inside a computer . each layer learns something .
 Deep learning - learning from mistakes until it gets really good 
 ML V/S DL
-ML means learning thorugh features, rules and hints 
-DL means learning without rules only feeding lots of data . model learns features and rules by  itself 
+ML means learning thorugh features, rules and hints . manual feature providing
+DL means learning without rules only feeding lots of data . model learns features and rules by  itself .
 WHY DL IS BECOMING POPULAR??
 1.Data explosion -immense amount of data available
 2.powerful hardware (gpu and tpus) - deep learning model training require  heavy calculations and fast h/w
@@ -11,19 +12,26 @@ WHY DL IS BECOMING POPULAR??
 4.better performance in- image and speech recognition  , nlp
 5.works across diff kind of data
 
+
 **PERCEPTRON**
+->neuron - small decision making unit , building block of ann
 ->simplest type of artificial neuron , mimics how a bilogical neuron take inputs , processes and give output
 for 3 i/p and 1 o/p
 ->x1w1+x2w2+x3w3+bias =z
+z>=0 then 0 else 1 (threshold based activation func used for binary classification)
 x1,x2,x3,are the inputs w1,w2,w3 are the weights and bias is added with them
+->WEIGHTS: determine how important an input is for making a prediction.
+->BIAS: is an additional learnable value added to the weighted sum.It helps the neuron adjust its decision independently of the input values.
 then apply sigmoid function to z then the output will be y
 o/p is 1 or 0
 limitations- step activation func used , single neuron reporsent linear decision boundary
 
-**ANN(Artificial Neural Network)-hidden layers also present **
 
+**ANN(Artificial Neural Network)-hidden layers also present **
+An Artificial Neural Network consists of interconnected artificial neurons organised into layers.
 forward propagation:
-->all hidden and o/p nodes has biases 
+->all hidden and o/p nodes has biases and activation functions but not in i/p layer 
+->More hidden layers allow a network to learn more complex representations, but they also increase computational requirements and can make training harder.
 ->single neuron result- 1.sum of (weight*input)+bias - 2.then apply sigmoid activation function 3. final result if >0.5 o/p is 1 else 0
 
 backward propagation:
@@ -35,12 +43,17 @@ where d(loss)/dw is d(loss)/d(o1)*d(o1)/dw (accumulate the lossed by neurons on 
 
 after that find the optimiser (gradient descent) and get the global minima point for getting the least loss
 1epoch=1forward+1backward
+If you train your neural network for 100 epochs, it processes the complete training dataset 100 times.
 
-**ACTIVATION FUNCTIONS **
-1.SIGMOID FUNCTION- 1/(1+exp(-z)) . used for classification problems . res between 0-1 . 
+
+
+**ACTIVATION FUNCTIONS **- adds non-linearity to the network
+
+1.SIGMOID FUNCTION- 1/(1+exp(-z)) . used for classification problems . res between 0-1 . S shaped graph
 ->vanishing gradient problem -gradients become so small that earlier layer of deep neural network stop learning
 @ gradients are multiplied while updating the weights so it shrinks and becomes close to zero . happens during backpropagation
 ->value between 0-1 ->used in o/p layer for binary classification
+
 2.LINEAR A.F 
 f(x)=x . gives the output as it is . used in regression problem where we dont want shrinking b/w 0-1 or -1-1 like house price prediction we want values like 50000-80000
 ->makes the n/w linear model . cant learn non linear pattern . 
@@ -53,12 +66,21 @@ f(x)=x . gives the output as it is . used in regression problem where we dont wa
 f=max(0,x)
 very simple and easy to find .  avoid vanishing gradient issue but has dying relu problem as it make gradient 0
 neuron stop learning permanently . neurons are dead
+->If a neuron continuously receives negative inputs, its output and gradient can remain zero.As a result, that neuron may stop learning.
 5.leaking RELU
 x>0 then x 
 x<=0 then 0.01x
+- Helps address the dying ReLU problem.
+- Has a small gradient even for negative inputs.
 6.PReLU-parametric rectified linear unit
 ->here in leaky relu slope is fixed i.e 0.01 for -ve values 
 ->here we let model learn the best leak slope during training
+7.7. Softmax Function
+Softmax converts a vector of raw scores (logits) into probabilities that sum to 1.
+Formula:
+
+P(y=i)=e^z_i/summation_j(e^z_j)
+Used in the output layer for multi-class classification.
 
 ** useage of activation function AF
 input layer- no AF
